@@ -3,14 +3,11 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useApp } from '../state/AppContext';
-import { Btn, CssMascot, LangToggle } from '../components/ui';
+import { Btn, CssTome, LangToggle } from '../components/ui';
 import { Stage3D } from '../three/GLRoot';
-import { Mascot, StageRig } from '../three/Mascot';
-import { FloatingStuff } from '../three/Effects';
+import { Tome, TomeRig } from '../three/Tome';
 import { setLanguage } from '../i18n';
-import type { AvatarConfig, Lang } from '../domain/types';
-
-const HERO: AvatarConfig = { color: '#58cc02', accent: '#d7ffb8', shape: 'owl' };
+import type { Lang } from '../domain/types';
 
 export function AuthScreen() {
   const { repo, user, ready } = useApp();
@@ -49,10 +46,9 @@ export function AuthScreen() {
   return (
     <div className="screen auth">
       <div className="auth-hero">
-        <Stage3D className="auth-stage" fallback={<CssMascot avatar={HERO} mood="happy" size={160} />}>
-          <StageRig z={5.5} />
-          <Mascot avatar={HERO} mood="happy" />
-          <FloatingStuff count={16} radius={2.4} />
+        <Stage3D className="auth-stage" fallback={<CssTome mode="celebrate" size={180} />}>
+          <TomeRig theme="explorer" z={5.4} />
+          <Tome theme="explorer" level={8} mode="idle" hovered />
         </Stage3D>
         <motion.h1 className="brand" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
           LæseHelt <span>· ReadQuest</span>
@@ -82,7 +78,7 @@ export function AuthScreen() {
             {error}
           </p>
         )}
-        <Btn type="submit" block size="lg" disabled={busy}>
+        <Btn type="submit" tone="primary" block size="lg" disabled={busy}>
           {mode === 'signup' ? t('auth.signup') : t('auth.login')}
         </Btn>
         <p className="muted center-text">

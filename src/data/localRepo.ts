@@ -12,7 +12,8 @@ import { simulateTranscript } from './simulate';
 import { hashSecret, isValidPin, verifySecret } from '../lib/crypto';
 import { nowIso, uid } from '../lib/ids';
 import { renderSessionEmail } from '../../supabase/functions/_shared/emailTemplate.ts';
-import type { Book, EmailPreview, Kid, ParentProfile, ReadingSession, Reward } from '../domain/types';
+import type { Book, EmailPreview, Kid, KidTheme, ParentProfile, ReadingSession, Reward } from '../domain/types';
+import { KID_THEMES } from '../domain/types';
 
 const SESSION_KEY = 'lh.local.user';
 const UNLOCK_KEY = 'lh.local.unlockUntil';
@@ -137,7 +138,16 @@ export class LocalRepository implements DataRepository {
   async listKids() {
     const u = this.requireUser();
     const all = await (await db()).getAllFromIndex('kids', 'parent', u.id);
-    return all.sort((a, b) => a.created_at.localeCompare(b.created_at));
+    // Kids created before themes existed default to the neutral theme.
+    return all.map((k) => ({ ...k, theme: k.theme ?? 'explorer' })).sort((a, b) => a.created_at.localeCompare(b.created_at));
+  }
+  async setKidTheme(id: string, theme: KidTheme) {
+    if (!KID_THEMES.includes(theme)) throw new Error('invalid_theme');
+    const d = await db();
+    const k = await d.get('kids', id);
+    if (!k || k.parent_id !== this.requireUser().id) throw new Error('not_found');
+    await d.put('kids', { ...k, theme });
+    this.emit();
   }
   async saveKid(draft: KidDraft) {
     const u = this.requireParent();

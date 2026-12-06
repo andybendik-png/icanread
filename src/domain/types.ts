@@ -4,6 +4,8 @@ export type ReviewStatus = 'pending' | 'approved' | 'adjusted';
 export type BookStatus = 'reading' | 'finished';
 export type RewardType = 'books' | 'minutes' | 'streak';
 export type RewardStatus = 'active' | 'unlocked' | 'claimed' | 'fulfilled';
+export type KidTheme = 'boy' | 'girl' | 'explorer';
+export const KID_THEMES: KidTheme[] = ['boy', 'girl', 'explorer'];
 
 export interface Segment {
   startSec: number;
@@ -35,6 +37,8 @@ export interface Kid {
   parent_id: string;
   name: string;
   avatar_config: AvatarConfig;
+  /** Visual theme: boy = Cyber Forge, girl = Starlight Realm, explorer = Emerald Quest. */
+  theme: KidTheme;
   language: Lang;
   daily_goal_minutes: number;
   /** Cached values only — the ledger (computeKidStats) is the source of truth. */

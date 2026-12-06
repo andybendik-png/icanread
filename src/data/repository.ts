@@ -1,5 +1,6 @@
 import type {
   Book,
+  KidTheme,
   EmailPreview,
   Kid,
   ParentProfile,
@@ -71,6 +72,8 @@ export interface DataRepository {
   listKids(): Promise<Kid[]>;
   saveKid(draft: KidDraft): Promise<Kid>; // 🔒
   deleteKid(id: string): Promise<void>; // 🔒
+  /** Kids may switch their own theme without the parent PIN (cosmetic only). */
+  setKidTheme(id: string, theme: KidTheme): Promise<void>;
   cacheKidStats(id: string, stats: Pick<Kid, 'xp' | 'level' | 'current_streak' | 'longest_streak'>): Promise<void>;
 
   // books (kids may add & finish, never delete)

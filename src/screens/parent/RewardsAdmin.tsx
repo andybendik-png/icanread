@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../state/AppContext';
 import { Bar, Btn, Card, Modal } from '../../components/ui';
+import { Icon } from '../../components/icons';
 import { computeRewardProgress } from '../../domain/ledger';
 import type { Book, ReadingSession, Reward, RewardType } from '../../domain/types';
 
@@ -24,10 +25,10 @@ export function RewardsAdmin() {
 
   return (
     <div className="stack">
-      <p className="muted small">ℹ️ {t('rewards.approvedOnly')}</p>
+      <p className="muted small">{t('rewards.approvedOnly')}</p>
       <div className="seg wrap">
         <button className={`seg-opt ${kidFilter === 'all' ? 'on' : ''}`} onClick={() => setKidFilter('all')}>
-          ★
+          <Icon.Star size={16} />
         </button>
         {kids.map((k) => (
           <button key={k.id} className={`seg-opt ${kidFilter === k.id ? 'on' : ''}`} onClick={() => setKidFilter(k.id)}>
@@ -48,20 +49,20 @@ export function RewardsAdmin() {
               <span className="muted small">
                 {kid?.name} · {t(`rewards.type_${r.type}`)} · {t(`rewards.progress_${r.type}`, { value: Math.min(p.value, p.target), target: p.target, min: r.min_daily_minutes ?? 0 })}
               </span>
-              <Bar value={p.ratio} color={p.met ? 'var(--gold)' : 'var(--blue)'} />
+              <Bar value={p.ratio} tone={p.met ? 'gold' : 'secondary'} />
               <div className="row">
                 {p.status === 'claimed' && (
-                  <Btn size="sm" tone="yellow" onClick={async () => (await repo.fulfillReward(r.id), toast('✓'))}>
-                    🎁 {t('rewards.markFulfilled')}
+                  <Btn size="sm" tone="gold" onClick={async () => (await repo.fulfillReward(r.id), toast(t('rewards.fulfilled')))}>
+                    <Icon.Chest size={16} /> {t('rewards.markFulfilled')}
                   </Btn>
                 )}
                 {p.status !== 'fulfilled' && (
-                  <Btn size="sm" tone="white" onClick={() => setEditing(r)}>
-                    ✎ {t('common.edit')}
+                  <Btn size="sm" tone="glass" onClick={() => setEditing(r)}>
+                    <Icon.Edit size={16} /> {t('common.edit')}
                   </Btn>
                 )}
-                <Btn size="sm" tone="white" onClick={async () => (await repo.deleteReward(r.id), toast('🗑', 'info'))}>
-                  🗑
+                <Btn size="sm" tone="glass" onClick={async () => (await repo.deleteReward(r.id), toast(t('common.delete'), 'info'))} aria-label={t('common.delete')}>
+                  <Icon.Trash size={16} />
                 </Btn>
               </div>
             </Card>
@@ -69,8 +70,8 @@ export function RewardsAdmin() {
         })}
       </div>
       {kids.length > 0 && (
-        <Btn tone="blue" block onClick={() => setEditing({ kid_id: kidFilter !== 'all' ? kidFilter : kids[0].id, type: 'minutes', target_value: 60 })}>
-          ＋ {t('rewards.new')}
+        <Btn tone="secondary" block onClick={() => setEditing({ kid_id: kidFilter !== 'all' ? kidFilter : kids[0].id, type: 'minutes', target_value: 60 })}>
+          <Icon.Plus size={18} /> {t('rewards.new')}
         </Btn>
       )}
       <RewardEditor draft={editing} onClose={() => setEditing(null)} />

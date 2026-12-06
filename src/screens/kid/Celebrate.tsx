@@ -5,9 +5,11 @@ import { animate, motion } from 'framer-motion';
 import { useApp } from '../../state/AppContext';
 import { useKidData } from '../../state/useKidData';
 import { useLang } from '../../i18n/useLang';
-import { Btn, Confetti, CssMascot, SyncBadge } from '../../components/ui';
+import { Btn, Confetti, CssTome, SyncBadge } from '../../components/ui';
+import { Icon } from '../../components/icons';
 import { Stage3D } from '../../three/GLRoot';
-import { Mascot, StageRig } from '../../three/Mascot';
+import { Tome, TomeRig } from '../../three/Tome';
+import { PALETTES, useDocumentTheme } from '../../theme/palette';
 import { ParticleBurst, Trophy } from '../../three/Effects';
 import { creditedMinutes, XP_RULES } from '../../domain/ledger';
 import { prefersReducedMotion } from '../../lib/webgl';
@@ -30,6 +32,7 @@ export function Celebrate() {
   const before = (loc.state ?? {}) as { prevXp?: number; prevLevel?: number; prevGoalMet?: boolean; bookFinished?: boolean };
   const { kid, stats, sessions } = useKidData(kidId);
   useLang(kid?.language);
+  useDocumentTheme(kid?.theme);
   if (!kid || !stats || !profile) return <div className="screen" />;
 
   const session = sessions.find((s) => s.id === sessionId);
@@ -40,19 +43,20 @@ export function Celebrate() {
   const goalJustMet = before.prevGoalMet === false && stats.goalMet;
   const strict = profile.approval_mode === 'strict';
   const tooShort = session && session.recorded_seconds < 60;
+  const pal = PALETTES[kid.theme];
 
   return (
-    <div className="screen celebrate" style={{ ['--kid' as string]: kid.avatar_config.color }}>
+    <div className="screen celebrate">
       <Confetti count={levelUp ? 90 : 50} />
-      <Stage3D className="celebrate-stage" fallback={<CssMascot avatar={kid.avatar_config} mood="party" size={200} />}>
-        <StageRig z={6} y={0.3} />
-        <group position={[-1.1, -0.2, 0]} scale={0.85}>
-          <Mascot avatar={kid.avatar_config} mood="party" />
+      <Stage3D className="celebrate-stage" fallback={<CssTome mode="celebrate" size={220} />}>
+        <TomeRig theme={kid.theme} z={6.2} y={0.2} />
+        <group position={[-1.15, -0.1, 0]} scale={0.85}>
+          <Tome theme={kid.theme} level={stats.level} mode="celebrate" />
         </group>
-        <group position={[1.3, 0, 0]}>
+        <group position={[1.4, 0, 0]}>
           <Trophy />
         </group>
-        <ParticleBurst />
+        <ParticleBurst colors={[pal.primary, pal.secondary, pal.gold, '#ffffff']} />
       </Stage3D>
 
       <motion.h1 className="celebrate-title" initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 12 }}>
@@ -61,7 +65,7 @@ export function Celebrate() {
 
       {levelUp && (
         <motion.div className="levelup" initial={{ y: -20, scale: 0.5, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} transition={{ delay: 0.5, type: 'spring' }}>
-          ⬆ {t('celebrate.levelUp')} · {t('kid.level', { level: stats.level })} — {t(`levels.${stats.level}`)}
+          <Icon.Crown size={22} /> {t('celebrate.levelUp')} · {t('kid.level', { level: stats.level })} — {t(`levels.${stats.level}`)}
         </motion.div>
       )}
 
@@ -80,19 +84,19 @@ export function Celebrate() {
         </motion.div>
       </div>
 
-      {goalJustMet && <p className="badge-line">🎯 {t('celebrate.goalDone')}</p>}
-      {before.bookFinished && <p className="badge-line">📚 {t('celebrate.bookDone', { xp: XP_RULES.perFinishedBook })}</p>}
+      {goalJustMet && <p className="badge-line"><Icon.Target size={20} /> {t('celebrate.goalDone')}</p>}
+      {before.bookFinished && <p className="badge-line"><Icon.Book size={20} /> {t('celebrate.bookDone', { xp: XP_RULES.perFinishedBook })}</p>}
       {tooShort && <p className="muted center-text">{t('studio.tooShort')}</p>}
       <p className="muted center-text">
         {strict ? t('celebrate.waiting') : t('celebrate.provisional')} <SyncBadge status={queue.get(sessionId!) ?? (session?.audio_storage_path ? 'uploaded' : undefined)} />
       </p>
 
       <div className="row stretch celebrate-actions">
-        <Btn tone="white" size="lg" onClick={() => nav(`/kid/${kid.id}`, { replace: true })}>
-          🏠 {t('celebrate.home')}
+        <Btn tone="glass" size="lg" onClick={() => nav(`/kid/${kid.id}`, { replace: true })}>
+          <Icon.ArrowLeft size={20} /> {t('celebrate.home')}
         </Btn>
-        <Btn tone="green" size="lg" onClick={() => nav(`/kid/${kid.id}`, { replace: true, state: { pick: true } })}>
-          📖 {t('celebrate.again')}
+        <Btn tone="primary" size="lg" onClick={() => nav(`/kid/${kid.id}`, { replace: true, state: { pick: true } })}>
+          <Icon.Book size={20} /> {t('celebrate.again')}
         </Btn>
       </div>
     </div>

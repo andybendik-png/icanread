@@ -5,14 +5,44 @@ import { motion } from 'framer-motion';
 import { useApp } from '../../state/AppContext';
 import { useKidData } from '../../state/useKidData';
 import { useLang } from '../../i18n/useLang';
-import { Btn, CssMascot, Modal, SyncBadge } from '../../components/ui';
+import { Btn, CssTome, Modal, SyncBadge } from '../../components/ui';
+import { Icon } from '../../components/icons';
 import { Stage3D } from '../../three/GLRoot';
-import { Mascot, StageRig } from '../../three/Mascot';
+import { Tome, TomeRig } from '../../three/Tome';
 import { canRecord, Recorder } from '../../audio/recorder';
 import { formatClock } from '../../lib/date';
+import { useDocumentTheme } from '../../theme/palette';
 import type { ReadingSession } from '../../domain/types';
 
 type Phase = 'ready' | 'recording' | 'paused' | 'saving' | 'askBook' | 'error';
+
+/** Live mic meter: 24 bars reading the recorder level every frame (no React re-render). */
+function MicMeter({ level }: { level: () => number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const bars = Array.from(ref.current?.children ?? []) as HTMLElement[];
+    const tick = () => {
+      const l = level();
+      const now = performance.now() / 1000;
+      bars.forEach((b, i) => {
+        const centre = 1 - Math.abs(i - (bars.length - 1) / 2) / (bars.length / 2);
+        const h = 0.12 + Math.min(1, l * (0.6 + centre * 0.9) * (0.75 + 0.25 * Math.sin(now * 9 + i * 1.7)));
+        b.style.transform = `scaleY(${h.toFixed(3)})`;
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [level]);
+  return (
+    <div className="mic-meter" ref={ref} aria-hidden>
+      {Array.from({ length: 24 }, (_, i) => (
+        <i key={i} />
+      ))}
+    </div>
+  );
+}
 
 export function RecordStudio() {
   const { kidId } = useParams();
@@ -31,7 +61,9 @@ export function RecordStudio() {
   const [error, setError] = useState<string | null>(null);
   const [, force] = useState(0);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const levelRef = useRef(() => rec.current?.level ?? 0);
   useLang(kid?.language);
+  useDocumentTheme(kid?.theme);
 
   // UI clock (the recorder keeps its own precise time).
   useEffect(() => {
@@ -86,41 +118,50 @@ export function RecordStudio() {
 
   function goCelebrate(bookFinished: boolean) {
     const s = saved.current!;
-    nav(`/kid/${kid!.id}/celebrate/${s.id}`, {
-      replace: true,
-      state: { ...before.current, bookFinished },
-    });
+    nav(`/kid/${kid!.id}/celebrate/${s.id}`, { replace: true, state: { ...before.current, bookFinished } });
   }
 
   const r = rec.current;
   const elapsed = r?.elapsed ?? 0;
   const active = r?.activeSeconds ?? 0;
-  const level = () => rec.current?.level ?? 0;
+  const live = phase === 'recording' || phase === 'paused';
 
   return (
-    <div className="screen studio" style={{ ['--kid' as string]: kid.avatar_config.color }}>
-      <header className="kid-top">
-        <button className="chip chip-btn" onClick={() => (phase === 'recording' || phase === 'paused' ? setConfirmCancel(true) : nav(`/kid/${kid.id}`))}>
-          ✕
+    <div className="screen studio">
+      <header className="hud-top">
+        <button className="chip chip-btn" aria-label={t('common.back')} onClick={() => (live ? setConfirmCancel(true) : nav(`/kid/${kid.id}`))}>
+          <Icon.Close size={18} />
         </button>
-        <div className="chip">📖 {book?.title ?? '—'}</div>
+        <div className="chip">
+          <Icon.Book size={18} /> {book?.title ?? '—'}
+        </div>
+        {phase === 'recording' ? (
+          <span className="rec-pill">
+            <span className="rec-blink" /> {t('studio.rec')}
+          </span>
+        ) : (
+          <span />
+        )}
       </header>
 
-      <Stage3D className="studio-stage" fallback={<CssMascot avatar={kid.avatar_config} mood={phase === 'recording' ? 'listening' : 'idle'} size={200} />}>
-        <StageRig z={4.8} />
-        <Mascot avatar={kid.avatar_config} mood={phase === 'recording' ? 'listening' : phase === 'paused' ? 'sleepy' : 'idle'} level={level} scale={1.1} />
-      </Stage3D>
+      <div className={`studio-stage-wrap ${phase === 'recording' ? 'live' : ''}`}>
+        <Stage3D className="studio-stage" fallback={<CssTome mode={phase === 'recording' ? 'listening' : 'idle'} size={260} />}>
+          <TomeRig theme={kid.theme} z={5} />
+          <Tome theme={kid.theme} level={stats.level} mode={phase === 'recording' ? 'listening' : phase === 'paused' ? 'sleepy' : 'idle'} mic={levelRef.current} scale={1.08} />
+        </Stage3D>
+      </div>
 
       <div className="studio-panel">
         <div className={`timer ${phase === 'recording' ? 'live' : ''}`}>{formatClock(elapsed)}</div>
-        {(phase === 'recording' || phase === 'paused') && (
+        {live && (
           <>
-            <div className="meter" aria-hidden>
-              <motion.div className="meter-fill" animate={{ scaleX: Math.max(0.03, r?.level ?? 0) }} transition={{ duration: 0.1 }} />
-            </div>
+            <MicMeter level={levelRef.current} />
             <p className="studio-hint">
               {phase === 'paused' ? t('studio.paused') : r?.speaking ? t('studio.speaking') : t('studio.quiet')}
-              <span className="muted small"> · {t('studio.reading')}: {formatClock(active)}</span>
+              <span className="muted small">
+                {' '}
+                · {t('studio.reading')} {formatClock(active)}
+              </span>
             </p>
           </>
         )}
@@ -133,29 +174,27 @@ export function RecordStudio() {
 
         <div className="studio-controls">
           {phase === 'ready' && (
-            <motion.div whileTap={{ scale: 0.92 }}>
-              <button className="rec-btn" onClick={() => void start()} aria-label={t('studio.start')}>
-                <span className="rec-dot" />
-              </button>
-            </motion.div>
+            <motion.button className="rec-btn" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.92 }} onClick={() => void start()} aria-label={t('studio.start')}>
+              <Icon.Mic size={44} />
+            </motion.button>
           )}
           {phase === 'recording' && (
             <>
-              <Btn tone="white" size="lg" onClick={() => (r?.pause(), setPhase('paused'))}>
-                ⏸ {t('studio.pause')}
+              <Btn tone="glass" size="lg" onClick={() => (r?.pause(), setPhase('paused'))}>
+                <Icon.Pause size={20} /> {t('studio.pause')}
               </Btn>
-              <Btn tone="green" size="lg" onClick={() => void finish()}>
-                ✓ {t('studio.finish')}
+              <Btn tone="primary" size="lg" onClick={() => void finish()}>
+                <Icon.Check size={20} /> {t('studio.finish')}
               </Btn>
             </>
           )}
           {phase === 'paused' && (
             <>
-              <Btn tone="blue" size="lg" onClick={() => (r?.resume(), setPhase('recording'))}>
-                ▶ {t('studio.resume')}
+              <Btn tone="secondary" size="lg" onClick={() => (r?.resume(), setPhase('recording'))}>
+                <Icon.Play size={20} /> {t('studio.resume')}
               </Btn>
-              <Btn tone="green" size="lg" onClick={() => void finish()}>
-                ✓ {t('studio.finish')}
+              <Btn tone="primary" size="lg" onClick={() => void finish()}>
+                <Icon.Check size={20} /> {t('studio.finish')}
               </Btn>
             </>
           )}
@@ -164,34 +203,34 @@ export function RecordStudio() {
       </div>
 
       <Modal open={phase === 'askBook'} onClose={() => goCelebrate(false)} title={t('studio.finishedBook')}>
-        <p className="muted center-text">📖 {book?.title}</p>
+        <p className="muted center-text">{book?.title}</p>
         <p className="center-text small">
           <SyncBadge status={saved.current ? queue.get(saved.current.id) : 'saving'} /> {t('studio.savedSafely')}
         </p>
         <div className="row stretch">
-          <Btn tone="white" size="lg" onClick={() => goCelebrate(false)}>
+          <Btn tone="glass" size="lg" onClick={() => goCelebrate(false)}>
             {t('common.no')}
           </Btn>
           <Btn
-            tone="green"
+            tone="gold"
             size="lg"
             onClick={async () => {
               if (book) await repo.finishBook(book.id);
               goCelebrate(true);
             }}
           >
-            {t('common.yes')} 🎉
+            <Icon.Trophy size={20} /> {t('common.yes')}
           </Btn>
         </div>
       </Modal>
 
       <Modal open={confirmCancel} onClose={() => setConfirmCancel(false)} title={t('studio.cancelConfirm')}>
         <div className="row stretch">
-          <Btn tone="white" onClick={() => setConfirmCancel(false)}>
+          <Btn tone="glass" onClick={() => setConfirmCancel(false)}>
             {t('common.no')}
           </Btn>
           <Btn
-            tone="red"
+            tone="danger"
             onClick={async () => {
               await rec.current?.discard();
               rec.current = null;

@@ -40,7 +40,7 @@ export function Onboarding() {
                 <h1>{t('onboarding.title')}</h1>
                 <p className="muted">{t('onboarding.chooseLanguage')}</p>
                 <LangToggle value={i18n.language as Lang} onChange={(l) => void chooseLang(l)} />
-                <Btn block size="lg" onClick={() => void chooseLang(i18n.language as Lang).then(() => setStep('pin'))}>
+                <Btn tone="primary" block size="lg" onClick={() => void chooseLang(i18n.language as Lang).then(() => setStep('pin'))}>
                   {t('common.continue')}
                 </Btn>
               </>

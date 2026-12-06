@@ -1,10 +1,10 @@
 {
-  "app": { "name": "LæseHelt", "tagline": "Læs højt. Stig i level. Bliv en LæseHelt!" },
+  "app": { "name": "LæseHelt", "tagline": "Læs højt. Stig i niveau. Bliv en legende." },
   "common": {
     "save": "Gem", "cancel": "Annuller", "back": "Tilbage", "delete": "Slet", "edit": "Redigér", "close": "Luk",
     "yes": "Ja", "no": "Nej", "min": "min", "minutes": "minutter", "loading": "Indlæser…", "continue": "Fortsæt",
     "done": "Færdig", "add": "Tilføj", "confirmDelete": "Slet permanent? Det kan ikke fortrydes.", "error": "Noget gik galt. Prøv igen.",
-    "localMode": "Lokal udviklingstilstand", "localModeHint": "Alt gemmes i denne browser. Tilføj Supabase-nøgler for at gå i skyen."
+    "localMode": "Lokal udviklingstilstand", "localModeHint": "Data bliver i denne browser. Tilføj Supabase-nøgler for at synkronisere til skyen."
   },
   "auth": {
     "login": "Log ind", "signup": "Opret forælderkonto", "email": "E-mail", "password": "Adgangskode",
@@ -15,44 +15,50 @@
     }
   },
   "onboarding": {
-    "title": "Velkommen, voksne!", "chooseLanguage": "Dit sprog", "setPin": "Vælg en 4-cifret forælder-PIN",
+    "title": "Velkommen, forælder!", "chooseLanguage": "Dit sprog", "setPin": "Vælg en 4-cifret forælder-PIN",
     "pinHint": "Børn ser den aldrig. Du skal bruge den til at godkende optagelser og ændre indstillinger.",
     "confirmPin": "Indtast den igen", "pinMismatch": "PIN-koderne var ikke ens — prøv igen.", "addFirstKid": "Tilføj nu din første læser"
   },
   "pin": {
     "title": "Forælder-PIN", "subtitle": "Indtast din 4-cifrede PIN", "wrong": "Forkert PIN", "tooMany": "For mange forsøg. Vent et par minutter.",
-    "forKids": "Børn: spørg en voksen! 🙂"
+    "forKids": "Dette område er kun for forældre."
   },
-  "picker": { "title": "Hvem skal læse?", "parent": "Voksen", "addKid": "Tilføj læser", "manage": "Administrér" },
+  "picker": { "title": "Vælg din helt", "subtitle": "Hvem skal på læseeventyr?", "parent": "Forælder", "parentSub": "PIN-beskyttet", "addKid": "Ny helt", "manage": "Administrér" },
   "kid": {
-    "hello": "Hej {{name}}!", "todayGoal": "Dagens mål", "goalMet": "Målet er nået! 🎉", "minLeft": "{{count}} min tilbage",
-    "streak": "Dage i træk", "streak_one": "{{count}} dag i træk", "streak_other": "{{count}} dage i træk",
-    "freezes": "Streak-frys", "freezeHint": "Optjen et frys for hver 7 dage i træk. Det redder din streak, hvis du springer en dag over.",
-    "level": "Level {{level}}", "xp": "XP", "xpToNext": "{{count}} XP til næste level", "maxLevel": "Højeste level!",
-    "startReading": "Start læsning", "rewards": "Belønninger", "praise": "Beskeder fra din voksne", "noPraise": "Læs højt for din voksne og få stjerner og beskeder!",
-    "books": "Mine bøger", "recover": "Vi fandt en ikke-gemt optagelse ({{min}} min). Skal den gemmes?", "recoverYes": "Gem den", "recoverNo": "Smid væk",
-    "pendingNote": "{{count}} venter på en voksen", "switchProfile": "Skift profil", "noRewards": "Ingen belønninger endnu — spørg din voksne!",
-    "totalMinutes": "Minutter læst", "booksDone": "Bøger færdige"
+    "hello": "Klar, {{name}}?", "dailyQuest": "Dagens mission", "goalMet": "Dagens mission klaret!", "minLeft": "{{count}} min tilbage",
+    "streak": "Dage i træk", "freezes": "Streak-skjolde", "freezeHint": "Optjen et skjold for hver 7 dage i træk. Det beskytter din streak, hvis du springer en dag over.",
+    "level": "Niveau {{level}}", "levelShort": "Niveau {{level}}", "xp": "XP", "xpToNext": "{{count}} XP til næste rang", "maxLevel": "Højeste rang nået",
+    "startReading": "Start eventyr", "rewards": "Belønninger", "praise": "Beskeder fra forældre", "noPraise": "Ingen beskeder endnu. Læs højt for dine forældre og optjen stjerner og ros.",
+    "books": "Mine bøger", "recover": "Vi fandt en ikke-gemt optagelse ({{min}} min). Skal den gemmes?", "recoverYes": "Gem den", "recoverNo": "Kassér",
+    "pendingNote": "{{count}} venter på en forælder", "switchProfile": "Skift helt", "noRewards": "Ingen aktive missioner endnu — bed en forælder om at låse op for din næste belønning.",
+    "noRewardsTitle": "Tom missionsplads", "totalMinutes": "Minutter læst", "booksDone": "Bøger færdige", "theme": "Tema", "today": "I dag"
+  },
+  "themes": {
+    "label": "Tema",
+    "boy": { "name": "Cyber-smedjen", "vibe": "Sci-fi-helte-HUD" },
+    "girl": { "name": "Stjernelysriget", "vibe": "Kosmisk magi-eventyr" },
+    "explorer": { "name": "Smaragdeventyret", "vibe": "Gammelt jungle-eventyr" }
   },
   "books": {
-    "pick": "Hvad læser du?", "newBook": "Ny bogtitel", "addBook": "Tilføj bog", "reading": "Læser", "finished": "Færdig",
-    "placeholder": "f.eks. Gruffaloen"
+    "pick": "Vælg din bog", "newBook": "Ny bogtitel", "addBook": "Tilføj bog", "reading": "Læser", "finished": "Færdig",
+    "placeholder": "f.eks. Harry Potter"
   },
   "studio": {
-    "ready": "Klar? Tryk på den store knap og læs højt!", "recording": "Lytter…", "paused": "Pause",
+    "ready": "Klar? Tryk på knappen og læs højt!", "recording": "Optager", "paused": "Pause",
     "start": "Start", "pause": "Pause", "resume": "Fortsæt", "finish": "Færdig", "cancel": "Stop uden at gemme",
-    "cancelConfirm": "Smid optagelsen væk?", "micDenied": "Vi skal bruge mikrofonen. Bed en voksen om at tillade den i browserens indstillinger.",
-    "noRecorder": "Denne browser kan ikke optage lyd. Prøv Safari eller Chrome.", "reading": "Læser", "speaking": "Jeg kan høre dig! 👂", "quiet": "Bliv ved med at læse…",
-    "finishedBook": "Blev du færdig med bogen?", "tooShort": "Det var meget kort — læs lidt længere næste gang!", "savedSafely": "Gemt sikkert på enheden"
+    "cancelConfirm": "Smid optagelsen væk?", "micDenied": "Vi skal bruge mikrofonen. Bed en forælder om at tillade den i browserens indstillinger.",
+    "noRecorder": "Denne browser kan ikke optage lyd. Prøv Safari eller Chrome.", "reading": "Læsetid", "speaking": "Kraften stiger — bliv ved!", "quiet": "Bliv ved med at læse…",
+    "finishedBook": "Blev du færdig med bogen?", "tooShort": "Det var en kort en — læs lidt længere næste gang!", "savedSafely": "Gemt sikkert på enheden",
+    "rec": "REC"
   },
   "sync": { "saving": "Gemmer…", "queued": "Venter på Wi-Fi", "uploading": "Uploader…", "uploaded": "Uploadet", "error": "Prøver igen" },
   "celebrate": {
-    "title": "Flot læst!", "minutes": "minutter", "xp": "XP optjent", "provisional": "Din voksne tjekker det snart",
-    "waiting": "Minutterne tæller, når din voksne har tjekket", "levelUp": "LEVEL OP!", "goalDone": "Dagens mål klaret!", "bookDone": "Bog færdig! +{{xp}} XP",
-    "again": "Læs mere", "home": "Hjem"
+    "title": "Mission fuldført!", "minutes": "Minutter", "xp": "XP optjent", "provisional": "En forælder tjekker det snart",
+    "waiting": "Minutterne tæller, når en forælder har tjekket", "levelUp": "Ny rang!", "goalDone": "Dagens mission klaret!", "bookDone": "Bog færdig! +{{xp}} XP",
+    "again": "Læs mere", "home": "Base"
   },
   "rewards": {
-    "claim": "Hent belønning!", "claimed": "Hentet — spørg din voksne!", "fulfilled": "Nydt ✓", "locked": "Bliv ved!",
+    "claim": "Hent belønning", "claimed": "Hentet — sig det til en forælder!", "fulfilled": "Klaret", "locked": "Bliv ved!",
     "progress_books": "{{value}} / {{target}} bøger", "progress_minutes": "{{value}} / {{target}} min",
     "progress_streak": "{{value}} / {{target}} dage med {{min}}+ min",
     "type_books": "Færdige bøger", "type_minutes": "Godkendte minutter i alt", "type_streak": "Dage i træk",
@@ -64,7 +70,7 @@
   },
   "parent": {
     "title": "Forælderzone", "lock": "Lås", "tabs": { "review": "Godkend", "kids": "Læsere", "rewards": "Belønninger", "settings": "Indstillinger", "outbox": "E-mail-preview" },
-    "queue": "Venter på godkendelse", "activity": "Seneste aktivitet", "nothingPending": "Alt er klaret! Ingen optagelser at godkende.",
+    "queue": "Venter på godkendelse", "activity": "Seneste aktivitet", "nothingPending": "Alt er klaret — ingen optagelser at godkende.",
     "status": { "pending": "Afventer", "approved": "Godkendt", "adjusted": "Justeret" },
     "transcribing": "Transskriberer…", "noSessions": "Ingen læsestunder endnu."
   },
@@ -74,13 +80,13 @@
     "noAudio": "Lyden er ikke tilgængelig på denne enhed endnu.", "jumpSpeech": "Næste tale", "legendActive": "Læsning", "legendSilent": "Stilhed",
     "approve": "Godkend {{min}} min", "adjust": "Justér godskrevne minutter", "useActive": "Aktiv tale ({{min}}m)", "useRecorded": "Fuld tid ({{min}}m)",
     "reject": "Afvis (0)", "note": "Ros (valgfri)", "notePlaceholder": "Flot læst i kapitel 3!", "stars": "Bonusstjerner",
-    "saveAdjusted": "Gem {{min}} min", "saved": "Gemt! XP, level, streak og belønninger er genberegnet.", "credited": "Godskrevet",
+    "saveAdjusted": "Gem {{min}} min", "saved": "Gemt — XP, rang, streak og belønninger er genberegnet.", "credited": "Godskrevet",
     "impact": "Live-preview", "delete": "Slet optagelse", "skipSilence": "Spring stilhed over", "playbackRate": "Hastighed"
   },
   "kidsAdmin": {
-    "add": "Tilføj læser", "edit": "Redigér læser", "name": "Navn", "color": "Maskotfarve", "shape": "Maskot",
+    "add": "Tilføj læser", "edit": "Redigér læser", "name": "Navn",
     "goal": "Dagligt mål (minutter)", "language": "Læsesprog", "languageHint": "Bestemmer appens sprog og transskriptionssproget.",
-    "shapes": { "blob": "Klatten", "owl": "Ugle", "bear": "Bjørn" }, "deleteKid": "Slet læser og alle data"
+    "theme": "Tema", "themeHint": "Børn kan også selv skifte tema fra deres forside.", "deleteKid": "Slet læser og alle data"
   },
   "settings": {
     "language": "Dit sprog", "approval": "Godskrivning af minutter", "provisional": "Øjeblikkelig foreløbig kredit",
@@ -93,10 +99,10 @@
   "outbox": { "title": "E-mail-preview (lokal tilstand)", "hint": "Med Resend sat op bliver disse sendt til dig automatisk.", "empty": "Ingen e-mails endnu. Afslut en optagelse som barn!" },
   "languages": { "en": "English", "da": "Dansk" },
   "levels": {
-    "1": "Sidekigger", "2": "Ordvandrer", "3": "Historiespire", "4": "Kapiteljæger", "5": "Bogorm",
-    "6": "Eventyrtæmmer", "7": "Sidepilot", "8": "Bibliotekbetjent", "9": "Plotdetektiv", "10": "Fortælleridder",
-    "11": "Ordtroldmand", "12": "Kapitelmester", "13": "Sagasejler", "14": "Bogdrage", "15": "Legendelæser",
-    "16": "Mytemager", "17": "Fortælletroldmand", "18": "Storbibliotekar", "19": "Læsekonge", "20": "LæseHelt"
+    "1": "Lærling", "2": "Stifinder", "3": "Ordridder", "4": "Eventyrer", "5": "Historiemester",
+    "6": "Runelæser", "7": "Kapitelvogter", "8": "Sagasøger", "9": "Mytebryder", "10": "Bogvogter",
+    "11": "Ordmager", "12": "Missionskaptajn", "13": "Visdomsvagt", "14": "Skyggelærd", "15": "Dragelæser",
+    "16": "Stjernevismand", "17": "Episk vogter", "18": "Storarkivar", "19": "Levende legende", "20": "Mytisk helt"
   },
-  "toast": { "rewardClaimed": "Belønning hentet! 🎁", "bookAdded": "Bog tilføjet 📚", "kidSaved": "Læser gemt", "rewardSaved": "Belønning gemt", "locked": "Forælderzone låst", "offline": "Offline — optagelser er gemt og uploades senere" }
+  "toast": { "rewardClaimed": "Belønning hentet!", "bookAdded": "Bog tilføjet", "kidSaved": "Læser gemt", "rewardSaved": "Belønning gemt", "locked": "Forælderzone låst", "offline": "Offline — optagelser er gemt og uploades senere", "themeChanged": "Tema skiftet" }
 }

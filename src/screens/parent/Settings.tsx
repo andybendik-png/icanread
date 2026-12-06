@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../state/AppContext';
 import { Btn, Card, LangToggle, Modal, PinPad } from '../../components/ui';
+import { Icon } from '../../components/icons';
 import { setLanguage } from '../../i18n';
 import type { ApprovalMode } from '../../domain/types';
 
@@ -64,13 +65,13 @@ export function Settings() {
         {profile.audio_retention_days && (
           <Btn
             size="sm"
-            tone="white"
+            tone="glass"
             onClick={async () => {
               const n = await repo.pruneOldAudio();
               toast(t('settings.pruned', { count: n }), 'info');
             }}
           >
-            🧹 {t('settings.pruneNow')}
+            <Icon.Broom size={16} /> {t('settings.pruneNow')}
           </Btn>
         )}
       </Card>
@@ -79,11 +80,11 @@ export function Settings() {
         <h3>{t('settings.account')}</h3>
         <p className="muted">{user?.email}</p>
         <div className="row">
-          <Btn tone="white" onClick={() => setPinStep('current')}>
-            🔑 {t('settings.changePin')}
+          <Btn tone="glass" onClick={() => setPinStep('current')}>
+            <Icon.Key size={16} /> {t('settings.changePin')}
           </Btn>
           <Btn
-            tone="red"
+            tone="danger"
             onClick={async () => {
               await repo.signOut();
               nav('/auth');

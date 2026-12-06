@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../state/AppContext';
 import { useLang } from '../../i18n/useLang';
 import { Btn } from '../../components/ui';
+import { Icon } from '../../components/icons';
 import type { ReadingSession } from '../../domain/types';
 
 export function ParentLayout() {
@@ -17,23 +18,23 @@ export function ParentLayout() {
     void repo.pruneOldAudio().catch(() => undefined);
   }, [repo]);
 
-  const tabs = [
-    ['/parent', t('parent.tabs.review'), '🎧'],
-    ['/parent/kids', t('parent.tabs.kids'), '🧒'],
-    ['/parent/rewards', t('parent.tabs.rewards'), '🎁'],
-    ['/parent/settings', t('parent.tabs.settings'), '⚙️'],
-    ...(repo.mode === 'local' ? [['/parent/outbox', t('parent.tabs.outbox'), '✉️']] : []),
+  const tabs: (readonly [string, string, ReactNode])[] = [
+    ['/parent', t('parent.tabs.review'), <Icon.Headphones size={18} />],
+    ['/parent/kids', t('parent.tabs.kids'), <Icon.Users size={18} />],
+    ['/parent/rewards', t('parent.tabs.rewards'), <Icon.Chest size={18} />],
+    ['/parent/settings', t('parent.tabs.settings'), <Icon.Gear size={18} />],
+    ...(repo.mode === 'local' ? [['/parent/outbox', t('parent.tabs.outbox'), <Icon.Mail size={18} />] as const] : []),
   ];
 
   return (
     <div className="screen parent">
       <header className="parent-top">
         <h1>
-          🔓 {t('parent.title')}
+          <Icon.Unlock size={24} /> {t('parent.title')}
         </h1>
         <div className="row">
           <Btn
-            tone="white"
+            tone="glass"
             size="sm"
             onClick={async () => {
               await repo.lockParent();
@@ -42,13 +43,13 @@ export function ParentLayout() {
               nav('/profiles');
             }}
           >
-            🔒 {t('parent.lock')}
+            <Icon.Lock size={16} /> {t('parent.lock')}
           </Btn>
         </div>
       </header>
       <nav className="tabs" aria-label="parent">
         {tabs.map(([to, label, icon]) => (
-          <NavLink key={to} to={to} end={to === '/parent'} className={({ isActive }) => `tab ${isActive ? 'on' : ''}`}>
+          <NavLink key={to as string} to={to} end={to === '/parent'} className={({ isActive }) => `tab ${isActive ? 'on' : ''}`}>
             <span aria-hidden>{icon}</span> {label}
           </NavLink>
         ))}

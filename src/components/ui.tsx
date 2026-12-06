@@ -1,14 +1,23 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useEffect, useMemo, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AvatarConfig } from '../domain/types';
+import type { KidTheme } from '../domain/types';
+import { KID_THEMES } from '../domain/types';
 import type { SyncStatus } from '../audio/syncQueue';
 import { useApp } from '../state/AppContext';
+import { Icon } from './icons';
 
-type Tone = 'green' | 'blue' | 'red' | 'yellow' | 'purple' | 'ghost' | 'white';
+export type Tone = 'primary' | 'secondary' | 'gold' | 'danger' | 'glass' | 'ghost';
 
-/** Chunky Duolingo-style button: a solid bottom lip that the face presses down into. */
-export function Btn({ tone = 'green', size = 'md', block, className = '', children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone; size?: 'sm' | 'md' | 'lg' | 'xl'; block?: boolean }) {
+/** Tactile game button: a bevelled face on a solid lip — lifts on hover, presses down on tap. */
+export function Btn({
+  tone = 'primary',
+  size = 'md',
+  block,
+  className = '',
+  children,
+  ...rest
+}: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone; size?: 'sm' | 'md' | 'lg' | 'xl'; block?: boolean }) {
   return (
     <button type="button" {...rest} className={`btn btn-${tone} btn-${size} ${block ? 'btn-block' : ''} ${className}`}>
       <span className="btn-face">{children}</span>
@@ -24,20 +33,45 @@ export function Card({ children, className = '', ...rest }: { children: ReactNod
   );
 }
 
-/** Circular progress ring (SVG) with animated stroke. */
-export function Ring({ value, size = 168, stroke = 16, color = 'var(--green)', children }: { value: number; size?: number; stroke?: number; color?: string; children?: ReactNode }) {
-  const r = (size - stroke) / 2;
+/** Glowing gradient progress ring (SVG). */
+export function Ring({ value, size = 176, stroke = 14, gold = false, children }: { value: number; size?: number; stroke?: number; gold?: boolean; children?: ReactNode }) {
+  const id = useId().replace(/:/g, '');
+  const r = (size - stroke) / 2 - 4;
   const c = 2 * Math.PI * r;
   const v = Math.max(0, Math.min(1, value));
   return (
-    <div className="ring" style={{ width: size, height: size }}>
+    <div className={`ring ${gold ? 'ring-gold' : ''}`} style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--line)" strokeWidth={stroke} fill="none" />
+        <defs>
+          <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={gold ? 'var(--gold)' : 'var(--secondary)'} />
+            <stop offset="100%" stopColor={gold ? '#fde68a' : 'var(--primary)'} />
+          </linearGradient>
+        </defs>
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--track)" strokeWidth={stroke} fill="none" />
+        {/* tick marks */}
+        {Array.from({ length: 40 }, (_, i) => {
+          const a = (i / 40) * Math.PI * 2;
+          const r1 = r + stroke / 2 + 3;
+          const r2 = r1 + (i % 5 === 0 ? 4 : 2);
+          return (
+            <line
+              key={i}
+              x1={size / 2 + Math.cos(a) * r1}
+              y1={size / 2 + Math.sin(a) * r1}
+              x2={size / 2 + Math.cos(a) * r2}
+              y2={size / 2 + Math.sin(a) * r2}
+              stroke="var(--border-strong)"
+              strokeWidth={i % 5 === 0 ? 1.5 : 1}
+            />
+          );
+        })}
         <motion.circle
+          className="ring-arc"
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke={color}
+          stroke={`url(#g${id})`}
           strokeWidth={stroke}
           strokeLinecap="round"
           fill="none"
@@ -53,10 +87,15 @@ export function Ring({ value, size = 168, stroke = 16, color = 'var(--green)', c
   );
 }
 
-export function Bar({ value, color = 'var(--green)', height = 16 }: { value: number; color?: string; height?: number }) {
+export function Bar({ value, tone = 'primary', height = 12 }: { value: number; tone?: 'primary' | 'gold' | 'secondary'; height?: number }) {
   return (
     <div className="bar" style={{ height }}>
-      <motion.div className="bar-fill" style={{ background: color }} initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} transition={{ type: 'spring', stiffness: 80, damping: 18 }} />
+      <motion.div
+        className={`bar-fill bar-${tone}`}
+        initial={{ width: 0 }}
+        animate={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }}
+        transition={{ type: 'spring', stiffness: 80, damping: 18 }}
+      />
     </div>
   );
 }
@@ -72,22 +111,22 @@ export function SyncBadge({ status }: { status: SyncStatus | undefined }) {
   );
 }
 
-/** CSS-only mascot for devices without WebGL. */
-export function CssMascot({ avatar, mood = 'idle', size = 120 }: { avatar: AvatarConfig; mood?: string; size?: number }) {
+/** CSS-only Tome for devices without WebGL (keeps the same silhouette & glow). */
+export function CssTome({ mode = 'idle', size = 160 }: { mode?: string; size?: number }) {
   return (
-    <div className={`css-mascot css-mascot-${mood} css-mascot-${avatar.shape}`} style={{ width: size, height: size, ['--c' as string]: avatar.color, ['--a' as string]: avatar.accent }}>
-      <div className="cm-body">
-        <div className="cm-eyes">
-          <i />
-          <i />
-        </div>
-        <div className="cm-belly" />
+    <div className={`css-tome css-tome-${mode}`} style={{ width: size, height: size }}>
+      <div className="ct-glow" />
+      <div className="ct-ring" />
+      <div className="ct-book">
+        <i className="ct-l" />
+        <i className="ct-r" />
+        <b className="ct-core" />
       </div>
     </div>
   );
 }
 
-/** Lightweight DOM confetti (used alongside / instead of the 3D burst). */
+/** DOM confetti in the active theme's colours. */
 export function Confetti({ count = 60 }: { count?: number }) {
   const pieces = useMemo(
     () =>
@@ -96,7 +135,7 @@ export function Confetti({ count = 60 }: { count?: number }) {
         d: 1.8 + Math.random() * 1.6,
         delay: Math.random() * 0.6,
         r: Math.random() * 720 - 360,
-        c: ['#58cc02', '#1cb0f6', '#ff4b4b', '#ffc800', '#ce82ff', '#ff9600'][i % 6],
+        c: ['var(--primary)', 'var(--secondary)', 'var(--gold)', '#ffffff'][i % 4],
       })),
     [count],
   );
@@ -122,6 +161,7 @@ export function Toasts() {
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div key={t.id} className={`toast toast-${t.tone}`} initial={{ y: 40, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 20, opacity: 0 }}>
+            {t.tone === 'good' && <Icon.Sparkle size={18} />}
             {t.text}
           </motion.div>
         ))}
@@ -193,6 +233,9 @@ export function PinPad({ onComplete, error, title, subtitle, busy }: { onComplet
   }, [busy, pin, error]);
   return (
     <div className="pinpad">
+      <div className="pin-emblem">
+        <Icon.Shield size={34} />
+      </div>
       {title && <h2>{title}</h2>}
       {subtitle && <p className="muted">{subtitle}</p>}
       <motion.div key={shake} className="pin-dots" animate={shake ? { x: [0, -14, 14, -10, 10, -4, 0] } : {}} transition={{ duration: 0.45 }}>
@@ -205,16 +248,16 @@ export function PinPad({ onComplete, error, title, subtitle, busy }: { onComplet
       </p>
       <div className="pin-keys">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
-          <Btn key={d} tone="white" size="lg" onClick={() => press(d)} aria-label={d}>
+          <Btn key={d} tone="glass" size="lg" onClick={() => press(d)} aria-label={d}>
             {d}
           </Btn>
         ))}
         <span />
-        <Btn tone="white" size="lg" onClick={() => press('0')} aria-label="0">
+        <Btn tone="glass" size="lg" onClick={() => press('0')} aria-label="0">
           0
         </Btn>
-        <Btn tone="white" size="lg" onClick={() => setPin((p) => p.slice(0, -1))} aria-label="backspace">
-          ⌫
+        <Btn tone="glass" size="lg" onClick={() => setPin((p) => p.slice(0, -1))} aria-label="backspace">
+          <Icon.ArrowLeft size={20} />
         </Btn>
       </div>
     </div>
@@ -227,29 +270,74 @@ export function LangToggle({ value, onChange }: { value: 'en' | 'da'; onChange: 
     <div className="seg" role="radiogroup">
       {(['en', 'da'] as const).map((l) => (
         <button key={l} type="button" role="radio" aria-checked={value === l} className={`seg-opt ${value === l ? 'on' : ''}`} onClick={() => onChange(l)}>
-          {l === 'en' ? '🇬🇧' : '🇩🇰'} {t(`languages.${l}`)}
+          <span className="lang-code">{l.toUpperCase()}</span> {t(`languages.${l}`)}
         </button>
       ))}
     </div>
   );
 }
 
-export function LocalModeBanner() {
-  const { repo } = useApp();
+/** Theme selector cards (parent kid editor + kid's own quick switch). */
+export function ThemePicker({ value, onChange, compact }: { value: KidTheme; onChange: (t: KidTheme) => void; compact?: boolean }) {
   const { t } = useTranslation();
-  if (repo.mode !== 'local') return null;
   return (
-    <div className="local-banner" title={t('common.localModeHint')}>
-      🧪 {t('common.localMode')}
+    <div className={`theme-picker ${compact ? 'compact' : ''}`} role="radiogroup" aria-label={t('themes.label')}>
+      {KID_THEMES.map((th) => (
+        <button
+          key={th}
+          type="button"
+          role="radio"
+          aria-checked={value === th}
+          data-kid-theme={th}
+          className={`theme-card ${value === th ? 'on' : ''}`}
+          onClick={() => onChange(th)}
+          title={t(`themes.${th}.name`)}
+        >
+          <span className="theme-swatch">
+            <i style={{ background: 'var(--primary)' }} />
+            <i style={{ background: 'var(--secondary)' }} />
+            <i style={{ background: 'var(--gold)' }} />
+          </span>
+          {!compact && (
+            <>
+              <strong>{t(`themes.${th}.name`)}</strong>
+              <small>{t(`themes.${th}.vibe`)}</small>
+            </>
+          )}
+        </button>
+      ))}
     </div>
   );
 }
 
-export const AVATAR_COLORS = [
-  { color: '#58cc02', accent: '#d7ffb8' },
-  { color: '#1cb0f6', accent: '#ddf4ff' },
-  { color: '#ff4b4b', accent: '#ffdfe0' },
-  { color: '#ffc800', accent: '#fff5d3' },
-  { color: '#ce82ff', accent: '#f4e5ff' },
-  { color: '#ff9600', accent: '#ffe7cc' },
-];
+/** Small, non-overlapping "Local Dev Mode" pill rendered in the page footer. */
+export function DevFooter() {
+  const { repo } = useApp();
+  const { t } = useTranslation();
+  if (repo.mode !== 'local') return null;
+  return (
+    <footer className="dev-footer">
+      <span className="dev-pill" title={t('common.localModeHint')}>
+        <span className="dev-dot" /> {t('common.localMode')}
+      </span>
+      <span className="muted">{t('common.localModeHint')}</span>
+    </footer>
+  );
+}
+
+/** Rank badge: level number in a shield + rank title. */
+export function RankBadge({ level, title }: { level: number; title: string }) {
+  const { t } = useTranslation();
+  return (
+    <div className="rank-badge">
+      <span className="rank-shield">
+        <Icon.Shield size={34} />
+        <b>{level}</b>
+      </span>
+      <span className="rank-text">
+        <small>{t('kid.levelShort', { level })}</small>
+        <strong>{title}</strong>
+      </span>
+    </div>
+  );
+}

@@ -1,42 +1,95 @@
-/* Design tokens — vivid, high-contrast, tactile. Every color has a darker "lip" for 3D press depth. */
+/* ==========================================================================
+   Theme tokens — dark game HUD. Every accent has a darker "lip" for the
+   3D-pressable bevel and a translucent "glow" for light bloom.
+   :root = neutral default (auth, picker, parent zone).
+   [data-kid-theme] can sit on <html> (whole screen) or any element (a tile).
+   ========================================================================== */
+:root,
+[data-kid-theme='explorer'] {
+  --bg: #081815;
+  --bg-2: #0c221d;
+  --surface: #0f2622;
+  --surface-2: #143029;
+  --border: rgba(110, 231, 183, 0.14);
+  --border-strong: rgba(110, 231, 183, 0.32);
+  --primary: #10b981;
+  --primary-lip: #047857;
+  --primary-glow: rgba(16, 185, 129, 0.45);
+  --secondary: #14b8a6;
+  --secondary-lip: #0f766e;
+  --secondary-glow: rgba(20, 184, 166, 0.4);
+  --gold: #f59e0b;
+  --gold-lip: #b45309;
+  --gold-glow: rgba(245, 158, 11, 0.45);
+  --aurora-1: rgba(16, 185, 129, 0.18);
+  --aurora-2: rgba(20, 184, 166, 0.12);
+}
+
+[data-kid-theme='boy'] {
+  --bg: #0b1020;
+  --bg-2: #0f1630;
+  --surface: #131b33;
+  --surface-2: #19233f;
+  --border: rgba(125, 160, 255, 0.16);
+  --border-strong: rgba(96, 165, 250, 0.4);
+  --primary: #3b82f6;
+  --primary-lip: #1d4ed8;
+  --primary-glow: rgba(59, 130, 246, 0.5);
+  --secondary: #06b6d4;
+  --secondary-lip: #0e7490;
+  --secondary-glow: rgba(6, 182, 212, 0.45);
+  --gold: #f59e0b;
+  --gold-lip: #b45309;
+  --gold-glow: rgba(245, 158, 11, 0.45);
+  --aurora-1: rgba(59, 130, 246, 0.2);
+  --aurora-2: rgba(6, 182, 212, 0.14);
+}
+
+[data-kid-theme='girl'] {
+  --bg: #130d24;
+  --bg-2: #1a1030;
+  --surface: #1e1538;
+  --surface-2: #261b45;
+  --border: rgba(240, 171, 252, 0.16);
+  --border-strong: rgba(236, 72, 153, 0.42);
+  --primary: #ec4899;
+  --primary-lip: #be185d;
+  --primary-glow: rgba(236, 72, 153, 0.5);
+  --secondary: #a855f7;
+  --secondary-lip: #7e22ce;
+  --secondary-glow: rgba(168, 85, 247, 0.45);
+  --gold: #fbbf24;
+  --gold-lip: #b45309;
+  --gold-glow: rgba(251, 191, 36, 0.45);
+  --aurora-1: rgba(168, 85, 247, 0.22);
+  --aurora-2: rgba(236, 72, 153, 0.14);
+}
+
 :root {
-  --green: #58cc02;
-  --green-lip: #46a302;
-  --green-soft: #d7ffb8;
-  --blue: #1cb0f6;
-  --blue-lip: #1899d6;
-  --blue-soft: #ddf4ff;
-  --red: #ff4b4b;
-  --red-lip: #ea2b2b;
-  --red-soft: #ffdfe0;
-  --yellow: #ffc800;
-  --yellow-lip: #e5a400;
-  --gold: #ffb020;
-  --purple: #ce82ff;
-  --purple-lip: #a568cc;
-  --orange: #ff9600;
-
-  --ink: #2b2d33;
-  --ink-2: #4b4f58;
-  --muted: #8a8f98;
-  --line: #e5e7eb;
-  --line-2: #d1d5db;
-  --surface: #ffffff;
-  --bg: #f6f8fc;
-
-  --kid: var(--green);
-  --kid-soft: var(--green-soft);
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --muted: #8b97ab;
+  --danger: #f43f5e;
+  --danger-lip: #be123c;
+  --danger-glow: rgba(244, 63, 94, 0.45);
+  --success: #22c55e;
+  --track: rgba(255, 255, 255, 0.08);
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-2: rgba(255, 255, 255, 0.07);
 
   --r-sm: 12px;
-  --r-md: 18px;
-  --r-lg: 26px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
   --lip: 5px;
-  --font: 'Nunito Variable', 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --shadow: 0 2px 0 var(--line);
+  --font-display: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px rgba(0, 0, 0, 0.35);
 
   --z-gl: 5;
   --z-overlay: 50;
   --z-toast: 60;
   --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
 }

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '../../state/AppContext';
 import { useAllSessions } from './ParentLayout';
 import { Card, SyncBadge } from '../../components/ui';
+import { Icon } from '../../components/icons';
 import { creditedMinutes } from '../../domain/ledger';
 import type { ReadingSession } from '../../domain/types';
 
@@ -22,13 +23,13 @@ export function ReviewQueue() {
     const inQueue = queue.pending().some((p) => p.id === s.id);
     const body = (
       <motion.div key={s.id} className={`session-row ${inQueue ? 'disabled' : ''}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 10) * 0.03 }}>
-        <span className="avatar-dot" style={{ background: kid?.avatar_config.color ?? '#ccc' }}>
+        <span className="avatar-dot" data-kid-theme={kid?.theme}>
           {kid?.name[0] ?? '?'}
         </span>
         <div className="session-main">
           <strong>{kid?.name ?? '—'}</strong> · {s.book_title}
           <div className="muted small">
-            {fmt.format(new Date(s.created_at))} · {Math.round(s.recorded_seconds / 60)} {t('common.min')} ⏺ · {Math.round(s.active_speech_seconds / 60)} {t('common.min')} 🗣
+            {fmt.format(new Date(s.created_at))} · {Math.round(s.recorded_seconds / 60)} {t('common.min')} <Icon.Mic size={12} /> · {Math.round(s.active_speech_seconds / 60)} {t('common.min')} <Icon.Waveform size={12} />
             {!s.transcript && !inQueue && <> · {t('parent.transcribing')}</>}
           </div>
         </div>
@@ -55,7 +56,7 @@ export function ReviewQueue() {
           {t('parent.queue')} <span className="count">{pending.length}</span>
         </h2>
         {pending.length === 0 ? (
-          <Card className="empty">✅ {t('parent.nothingPending')}</Card>
+          <Card className="empty"><Icon.Check size={20} /> {t('parent.nothingPending')}</Card>
         ) : (
           <div className="session-list">{pending.map(renderRow)}</div>
         )}

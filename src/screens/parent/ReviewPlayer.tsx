@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '../../state/AppContext';
 import { useKidData } from '../../state/useKidData';
 import { Btn, Card, Modal } from '../../components/ui';
+import { Icon } from '../../components/icons';
 import { Waveform } from '../../components/Waveform';
 import { computeKidStats, computeRewardProgress } from '../../domain/ledger';
 import { formatClock } from '../../lib/date';
@@ -133,16 +134,16 @@ export default function ReviewPlayer() {
   return (
     <div className="review">
       <button className="link" onClick={() => nav('/parent')}>
-        ← {t('common.back')}
+        <Icon.ArrowLeft size={16} /> {t('common.back')}
       </button>
       <header className="review-head">
-        <span className="avatar-dot big" style={{ background: kid?.avatar_config.color }}>
+        <span className="avatar-dot big" data-kid-theme={kid?.theme}>
           {kid?.name[0]}
         </span>
         <div>
           <h2>{kid?.name}</h2>
           <p className="muted">
-            📖 {session.book_title} · {new Date(session.created_at).toLocaleString(profile?.language === 'da' ? 'da-DK' : 'en-GB')}
+            <Icon.Book size={14} /> {session.book_title} · {new Date(session.created_at).toLocaleString(profile?.language === 'da' ? 'da-DK' : 'en-GB')}
           </p>
         </div>
         <span className={`status status-${session.review_status}`}>{t(`parent.status.${session.review_status}`)}</span>
@@ -170,7 +171,7 @@ export default function ReviewPlayer() {
           <span className="muted"> · {formatClock(current)} / {formatClock(duration)}</span>
         </div>
         {session.audio_pruned_at ? (
-          <p className="muted small">🗑 {t('review.audioPruned')}</p>
+          <p className="muted small"><Icon.Broom size={14} /> {t('review.audioPruned')}</p>
         ) : !audioUrl ? (
           <p className="muted small">{t('review.noAudio')}</p>
         ) : null}
@@ -186,11 +187,11 @@ export default function ReviewPlayer() {
           />
         )}
         <div className="player-controls">
-          <Btn tone="blue" disabled={!audioUrl} onClick={() => (playing ? audio.current?.pause() : (audio.current!.playbackRate = rate, void audio.current?.play()))}>
-            {playing ? '⏸' : '▶'}
+          <Btn tone="secondary" disabled={!audioUrl} aria-label={playing ? 'pause' : 'play'} onClick={() => (playing ? audio.current?.pause() : (audio.current!.playbackRate = rate, void audio.current?.play()))}>
+            {playing ? <Icon.Pause size={20} /> : <Icon.Play size={20} />}
           </Btn>
-          <Btn tone="white" size="sm" onClick={nextSpeech} disabled={!session.silence_segments.length}>
-            ⏭ {t('review.jumpSpeech')}
+          <Btn tone="glass" size="sm" onClick={nextSpeech} disabled={!session.silence_segments.length}>
+            <Icon.Skip size={16} /> {t('review.jumpSpeech')}
           </Btn>
           <label className="toggle small">
             <input type="checkbox" checked={skipSilence} onChange={(e) => setSkipSilence(e.target.checked)} /> {t('review.skipSilence')}
@@ -230,19 +231,19 @@ export default function ReviewPlayer() {
       </Card>
 
       <Card className="approve">
-        <Btn tone="green" size="lg" block disabled={saving} onClick={() => void save('approved', activeMin)}>
-          ✓ {t('review.approve', { min: activeMin })}
+        <Btn tone="primary" size="lg" block disabled={saving} onClick={() => void save('approved', activeMin)}>
+          <Icon.Check size={20} /> {t('review.approve', { min: activeMin })}
         </Btn>
         <h3>{t('review.adjust')}</h3>
         <div className="presets">
-          <Btn size="sm" tone={minutes === activeMin ? 'blue' : 'white'} onClick={() => setMinutes(activeMin)}>
-            🗣 {t('review.useActive', { min: activeMin })}
+          <Btn size="sm" tone={minutes === activeMin ? 'secondary' : 'glass'} onClick={() => setMinutes(activeMin)}>
+            <Icon.Waveform size={16} /> {t('review.useActive', { min: activeMin })}
           </Btn>
-          <Btn size="sm" tone={minutes === recordedMin ? 'blue' : 'white'} onClick={() => setMinutes(Math.min(maxMin, recordedMin))}>
-            ⏺ {t('review.useRecorded', { min: recordedMin })}
+          <Btn size="sm" tone={minutes === recordedMin ? 'secondary' : 'glass'} onClick={() => setMinutes(Math.min(maxMin, recordedMin))}>
+            <Icon.Mic size={16} /> {t('review.useRecorded', { min: recordedMin })}
           </Btn>
-          <Btn size="sm" tone={minutes === 0 ? 'red' : 'white'} onClick={() => setMinutes(0)}>
-            ✕ {t('review.reject')}
+          <Btn size="sm" tone={minutes === 0 ? 'danger' : 'glass'} onClick={() => setMinutes(0)}>
+            <Icon.Close size={16} /> {t('review.reject')}
           </Btn>
         </div>
         <div className="slider-row">
@@ -255,7 +256,7 @@ export default function ReviewPlayer() {
           <div className="stars">
             {[1, 2, 3].map((n) => (
               <motion.button key={n} whileTap={{ scale: 0.8 }} className={`star ${n <= stars ? 'on' : ''}`} onClick={() => setStars(stars === n ? n - 1 : n)} aria-label={`${n}`}>
-                ⭐
+                <Icon.Star size={30} />
               </motion.button>
             ))}
           </div>
@@ -269,38 +270,38 @@ export default function ReviewPlayer() {
           <div className="impact">
             <span className="impact-title">{t('review.impact')}</span>
             <span className={xpDelta >= 0 ? 'up' : 'down'}>
-              XP {preview.now.xp} → <strong>{preview.next.xp}</strong> ({xpDelta >= 0 ? '+' : ''}
+              <Icon.Bolt size={14} /> {preview.now.xp} → <strong>{preview.next.xp}</strong> ({xpDelta >= 0 ? '+' : ''}
               {xpDelta})
             </span>
             <span>
-              Lv {preview.now.level} → <strong>{preview.next.level}</strong>
+              <Icon.Shield size={14} /> {preview.now.level} → <strong>{preview.next.level}</strong>
             </span>
             <span>
-              🔥 {preview.now.streak.current} → <strong>{preview.next.streak.current}</strong>
+              <Icon.Flame size={14} /> {preview.now.streak.current} → <strong>{preview.next.streak.current}</strong>
             </span>
             {preview.unlocks.map((r) => (
               <span key={r.id} className="up">
-                🎁 {r.title}
+                <Icon.Chest size={14} /> {r.title}
               </span>
             ))}
           </div>
         )}
 
-        <Btn tone="blue" size="lg" block disabled={saving} onClick={() => void save(minutes === activeMin ? 'approved' : 'adjusted', minutes)}>
+        <Btn tone="secondary" size="lg" block disabled={saving} onClick={() => void save(minutes === activeMin ? 'approved' : 'adjusted', minutes)}>
           {t('review.saveAdjusted', { min: minutes })}
         </Btn>
         <button className="link danger" onClick={() => setConfirmDelete(true)}>
-          🗑 {t('review.delete')}
+          <Icon.Trash size={16} /> {t('review.delete')}
         </button>
       </Card>
 
       <Modal open={confirmDelete} onClose={() => setConfirmDelete(false)} title={t('common.confirmDelete')}>
         <div className="row stretch">
-          <Btn tone="white" onClick={() => setConfirmDelete(false)}>
+          <Btn tone="glass" onClick={() => setConfirmDelete(false)}>
             {t('common.cancel')}
           </Btn>
           <Btn
-            tone="red"
+            tone="danger"
             onClick={async () => {
               await repo.deleteSession(session.id);
               nav('/parent');

@@ -9,7 +9,7 @@ import {
   type UploadJob,
 } from './repository';
 import { isValidPin } from '../lib/crypto';
-import type { Book, Kid, ParentProfile, ReadingSession, Reward } from '../domain/types';
+import type { Book, Kid, KidTheme, ParentProfile, ReadingSession, Reward } from '../domain/types';
 
 const PROFILE_COLS = 'id,email,language,approval_mode,audio_retention_days,created_at,has_pin';
 const UNLOCK_KEY = 'lh.sb.unlockUntil';
@@ -147,6 +147,11 @@ export class SupabaseRepository implements DataRepository {
   }
   async deleteKid(id: string) {
     must(await this.sb.from('kids').delete().eq('id', id));
+    this.emit();
+  }
+  async setKidTheme(id: string, theme: KidTheme) {
+    const { error } = await this.sb.rpc('set_kid_theme', { kid: id, p_theme: theme });
+    if (error) throw new Error(error.message);
     this.emit();
   }
   async cacheKidStats(id: string, s: Pick<Kid, 'xp' | 'level' | 'current_streak' | 'longest_streak'>) {

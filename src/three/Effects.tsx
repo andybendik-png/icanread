@@ -4,43 +4,6 @@ import * as THREE from 'three';
 
 const tmp = new THREE.Object3D();
 
-/** Instanced floating stars + mini books orbiting the companion (2 draw calls total). */
-export function FloatingStuff({ count = 14, radius = 2.3, intensity = 1 }: { count?: number; radius?: number; intensity?: number }) {
-  const stars = useRef<THREE.InstancedMesh>(null);
-  const books = useRef<THREE.InstancedMesh>(null);
-  const seeds = useMemo(
-    () => Array.from({ length: count }, (_, i) => ({ a: (i / count) * Math.PI * 2, r: radius * (0.8 + Math.random() * 0.4), y: (Math.random() - 0.5) * 2, s: 0.5 + Math.random() * 0.8 })),
-    [count, radius],
-  );
-  const half = Math.ceil(count / 2);
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
-    seeds.forEach((p, i) => {
-      const a = p.a + t * 0.25 * p.s;
-      tmp.position.set(Math.cos(a) * p.r, p.y + Math.sin(t * p.s + i) * 0.25, Math.sin(a) * p.r * 0.5 - 1);
-      tmp.rotation.set(t * p.s, t * 0.7 * p.s, 0);
-      tmp.scale.setScalar((i < half ? 0.11 : 0.15) * (0.6 + 0.4 * intensity));
-      tmp.updateMatrix();
-      const mesh = i < half ? stars.current : books.current;
-      mesh?.setMatrixAt(i < half ? i : i - half, tmp.matrix);
-    });
-    if (stars.current) stars.current.instanceMatrix.needsUpdate = true;
-    if (books.current) books.current.instanceMatrix.needsUpdate = true;
-  });
-  return (
-    <>
-      <instancedMesh ref={stars} args={[undefined, undefined, half]}>
-        <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color="#fde047" emissive="#facc15" emissiveIntensity={0.5} flatShading />
-      </instancedMesh>
-      <instancedMesh ref={books} args={[undefined, undefined, count - half]}>
-        <boxGeometry args={[1, 1.3, 0.35]} />
-        <meshStandardMaterial color="#60a5fa" flatShading />
-      </instancedMesh>
-    </>
-  );
-}
-
 /** Spinning low-poly trophy. */
 export function Trophy() {
   const g = useRef<THREE.Group>(null);
@@ -82,10 +45,9 @@ export function Trophy() {
   );
 }
 
-const COLORS = ['#58cc02', '#1cb0f6', '#ff4b4b', '#ffc800', '#ce82ff', '#ff9600'];
 
 /** Instanced confetti burst that re-fires every few seconds (1 draw call). */
-export function ParticleBurst({ count = 140, every = 3.2 }: { count?: number; every?: number }) {
+export function ParticleBurst({ count = 140, every = 3.2, colors }: { count?: number; every?: number; colors: string[] }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const parts = useMemo(
     () =>
@@ -101,7 +63,7 @@ export function ParticleBurst({ count = 140, every = 3.2 }: { count?: number; ev
     if (!m) return;
     if (!colored.current) {
       const c = new THREE.Color();
-      for (let i = 0; i < count; i++) m.setColorAt(i, c.set(COLORS[i % COLORS.length]));
+      for (let i = 0; i < count; i++) m.setColorAt(i, c.set(colors[i % colors.length]));
       if (m.instanceColor) m.instanceColor.needsUpdate = true;
       colored.current = true;
     }
@@ -118,7 +80,7 @@ export function ParticleBurst({ count = 140, every = 3.2 }: { count?: number; ev
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, count]}>
       <tetrahedronGeometry args={[1, 0]} />
-      <meshStandardMaterial vertexColors={false} flatShading />
+      <meshStandardMaterial flatShading emissive="#ffffff" emissiveIntensity={0.15} />
     </instancedMesh>
   );
 }

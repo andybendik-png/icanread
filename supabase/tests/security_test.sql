@@ -85,6 +85,10 @@ select pg_temp.fails($q$ update public.profiles set approval_mode = 'strict' $q$
 select pg_temp.ok(pg_temp.affected($q$ update public.profiles set language = 'da' $q$) = 1, 'language can change without unlock');
 select public.cache_kid_stats('cccccccc-0000-0000-0000-000000000001', 120, 2, 1, 1);
 select pg_temp.ok((select xp = 120 from public.kids), 'kid mode can refresh cached stats via RPC');
+select public.set_kid_theme('cccccccc-0000-0000-0000-000000000001', 'girl');
+select pg_temp.ok((select theme = 'girl' from public.kids), 'kid can switch own theme via RPC while locked');
+select pg_temp.fails($q$ select public.set_kid_theme('cccccccc-0000-0000-0000-000000000001', 'hacker') $q$, 'invalid theme rejected');
+select pg_temp.ok(pg_temp.affected($q$ update public.kids set theme = 'boy' $q$) = 0, 'direct kid-row edits still need the PIN');
 
 -- storage
 insert into storage.objects (bucket_id, name) values ('reading-audio', 'aaaaaaaa-0000-0000-0000-000000000001/cccccccc-0000-0000-0000-000000000001/ffffffff-0000-0000-0000-000000000001.webm');
@@ -107,6 +111,10 @@ select pg_temp.ok((select count(*) from public.kids) = 0 and (select count(*) fr
 select pg_temp.fails($q$ insert into public.reading_sessions (id, kid_id, parent_id, book_title) values (gen_random_uuid(), 'cccccccc-0000-0000-0000-000000000001', auth.uid(), 'x') $q$, 'parent B cannot log sessions for A''s kid');
 select public.set_parent_pin('5555');
 select pg_temp.ok(public.unlock_parent('1234') is null, 'A''s PIN does not unlock B');
+select public.set_kid_theme('cccccccc-0000-0000-0000-000000000001', 'boy');
+set request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","role":"authenticated"}';
+select pg_temp.ok((select theme = 'girl' from public.kids), 'parent B cannot change A''s kid theme');
+set request.jwt.claims = '{"sub":"bbbbbbbb-0000-0000-0000-000000000002","role":"authenticated"}';
 select pg_temp.ok((select count(*) from storage.objects) = 0, 'B cannot read A''s audio even when unlocked');
 
 -- ---------------------------------------------------------------- brute force lockout (B already has 1 wrong try above)

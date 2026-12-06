@@ -39,18 +39,23 @@ export function Waveform({ levels, silence, duration, current, onSeek }: Props) 
     g.clearRect(0, 0, width, HEIGHT);
     const dur = Math.max(1, duration);
     const x = (sec: number) => (sec / dur) * width;
+    const cs = getComputedStyle(c);
+    const col = (n: string, fb: string) => cs.getPropertyValue(n).trim() || fb;
+    const primary = col('--primary', '#10b981');
+    const danger = col('--danger', '#f43f5e');
+    const secondary = col('--secondary', '#14b8a6');
 
     // silence bands
     for (const s of silence) {
       const x0 = x(s.startSec);
       const w = Math.max(2, x(s.endSec) - x0);
-      g.fillStyle = 'rgba(255, 75, 75, 0.10)';
+      g.fillStyle = 'rgba(244, 63, 94, 0.10)';
       g.fillRect(x0, 0, w, HEIGHT);
       g.save();
       g.beginPath();
       g.rect(x0, 0, w, HEIGHT);
       g.clip();
-      g.strokeStyle = 'rgba(255, 75, 75, 0.18)';
+      g.strokeStyle = 'rgba(244, 63, 94, 0.2)';
       g.lineWidth = 2;
       for (let i = -HEIGHT; i < w; i += 10) {
         g.beginPath();
@@ -74,18 +79,24 @@ export function Waveform({ levels, silence, duration, current, onSeek }: Props) 
       const isSilent = silence.some((s) => mid >= s.startSec && mid <= s.endSec);
       const played = mid <= current;
       const h = Math.max(3, (peak / 255) * (HEIGHT - 16));
-      g.fillStyle = isSilent ? (played ? '#f87171' : '#e5a5a5') : played ? '#58cc02' : '#a5e07a';
+      g.globalAlpha = played ? 1 : 0.38;
+      g.fillStyle = isSilent ? danger : primary;
       const bx = i * (width / bars);
       roundRect(g, bx + 0.5, (HEIGHT - h) / 2, width / bars - 1.5, h, 2);
     }
 
+    g.globalAlpha = 1;
+
     // playhead
     const px = x(current);
-    g.fillStyle = '#1cb0f6';
+    g.shadowColor = secondary;
+    g.shadowBlur = 10;
+    g.fillStyle = secondary;
     g.fillRect(px - 1.5, 0, 3, HEIGHT);
     g.beginPath();
     g.arc(px, 6, 6, 0, Math.PI * 2);
     g.fill();
+    g.shadowBlur = 0;
   }, [levels, silence, duration, current, width]);
 
   function seekFrom(clientX: number) {

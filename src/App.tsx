@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from './state/AppContext';
 import { useLang } from './i18n/useLang';
 import { GLRoot } from './three/GLRoot';
-import { LocalModeBanner, PinPad, Toasts } from './components/ui';
+import { DevFooter, PinPad, Toasts } from './components/ui';
+import { Icon } from './components/icons';
 import { AuthScreen } from './screens/AuthScreen';
 import { Onboarding } from './screens/Onboarding';
 import { ProfilePicker } from './screens/ProfilePicker';
@@ -23,7 +24,9 @@ const ReviewPlayer = lazy(() => import('./screens/parent/ReviewPlayer'));
 function Splash() {
   return (
     <div className="splash">
-      <div className="splash-book">📖</div>
+      <div className="splash-book">
+        <Icon.Book size={56} />
+      </div>
     </div>
   );
 }
@@ -70,7 +73,7 @@ export function ParentGate({ children }: { children: ReactNode }) {
         />
         <p className="muted small">{t('pin.forKids')}</p>
         <a className="link" href="/profiles">
-          ← {t('common.back')}
+          <Icon.ArrowLeft size={16} /> {t('common.back')}
         </a>
       </div>
     </div>
@@ -81,7 +84,6 @@ export function App() {
   return (
     <BrowserRouter>
       <GLRoot />
-      <LocalModeBanner />
       <Toasts />
       <Suspense fallback={<Splash />}>
         <Routes>
@@ -113,6 +115,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/profiles" replace />} />
         </Routes>
       </Suspense>
+      <DevFooter />
     </BrowserRouter>
   );
 }

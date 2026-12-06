@@ -1,7 +1,7 @@
 # 📚 LæseHelt · ReadQuest
 
 A 100 % free, gamified read-aloud tracker for kids (English 🇬🇧 / Danish 🇩🇰).
-Kids pick their profile, read out loud to a 3D buddy, and earn XP, streaks and parent-set rewards.
+Kids pick their hero, read out loud to a levitating 3D spell-tome, and earn XP, ranks, streaks and parent-set rewards.
 Parents get an email per session, then review the recording on a silence-highlighted waveform
 with a transcript and approve or adjust the credited minutes. Everything recalculates deterministically.
 
@@ -30,8 +30,8 @@ provider's current terms).
 
 ### 1. Supabase (auth, Postgres, storage, edge function)
 1. Create a project at https://supabase.com.
-2. **SQL Editor** → paste and run [`supabase/migrations/20261206000000_init.sql`](supabase/migrations/20261206000000_init.sql)
-   (or `supabase link && supabase db push`). This creates the tables, RLS, guard triggers, PIN functions and the private `reading-audio` bucket.
+2. **SQL Editor** → paste and run [`supabase/migrations/20261206000000_init.sql`](supabase/migrations/20261206000000_init.sql),
+   then [`20261207000000_kid_theme.sql`](supabase/migrations/20261207000000_kid_theme.sql) (or `supabase link && supabase db push`). This creates the tables, RLS, guard triggers, PIN functions and the private `reading-audio` bucket.
 3. **Authentication → URL Configuration**: set *Site URL* to your app URL.
    (Optional: turn off *Confirm email* for the fastest testing.)
 4. **Project Settings → API**: copy the URL and the `anon` key into `.env`:
@@ -85,18 +85,34 @@ src/
   domain/        types.ts · ledger.ts (XP/level/streak/reward math) · ledger.test.ts
   data/          repository.ts (contract) · localRepo.ts · supabaseRepo.ts · idb.ts · simulate.ts
   audio/         recorder.ts · vad.ts (+ test) · syncQueue.ts
-  three/         GLRoot.tsx (single canvas) · Mascot.tsx · Effects.tsx (instanced stars/books, trophy, confetti)
+  three/         GLRoot.tsx (single canvas) · Tome.tsx (levitating tome + energy core) · Effects.tsx (trophy, burst) · sprites.ts
+  theme/         palette.ts (per-theme 3D colours, level tiers, useDocumentTheme)
   state/         AppContext.tsx · useKidData.ts
   screens/       AuthScreen · Onboarding · ProfilePicker · kid/{KidDashboard,RecordStudio,Celebrate}
                  parent/{ParentLayout,ReviewQueue,ReviewPlayer,KidsAdmin,RewardsAdmin,Settings,Outbox}
-  components/    ui.tsx (tactile buttons, PIN pad, ring, toasts…) · Waveform.tsx
+  components/    ui.tsx (tactile buttons, PIN pad, ring, theme picker, rank badge…) · icons.tsx (custom SVG set) · Waveform.tsx
   i18n/          en.json · da.json (UI, toasts, 20 level titles)
   styles/        tokens.css · base.css · components.css · screens.css (hand-written)
 supabase/
   migrations/    schema + RLS + guard triggers + PIN RPCs + storage policies
   functions/     process-session (Groq Whisper → Resend email → audio pruning) · _shared/emailTemplate.ts
-  tests/         Postgres security test suite (43 assertions)
+  tests/         Postgres security test suite (47 assertions)
 ```
+
+### Themes & the Tome
+Every kid has a `theme` (`boy` · Cyber Forge, `girl` · Starlight Realm, `explorer` · Emerald Quest), set by the
+parent in the reader editor and switchable by the kid from the dashboard (a cosmetic-only RPC, `set_kid_theme`, no PIN).
+The theme is applied as `data-kid-theme` on `<html>` (or a single tile), which swaps all CSS tokens in `tokens.css`.
+The 3D Tome reads the same palette from `theme/palette.ts`:
+
+| Level | Tome evolution |
+|---|---|
+| 1–3 | one orbit ring, 3 crystals, calm particles |
+| 4–7 | dual counter-rotating rings, 6 crystals, more particles |
+| 8+  | golden halo, 9 crystals, fast particle storm |
+
+While recording, the book opens wider and the core, rings and particles pulse with live mic amplitude.
+Without WebGL (or with `?nogl`), a CSS-only Tome with the same silhouette is shown.
 
 ### Deterministic ledger (no drift)
 Nothing is ever incremented. Every number is recomputed from raw rows by pure functions in
