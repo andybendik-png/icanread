@@ -1,0 +1,6 @@
+# Minimal config for `supabase link` / `supabase functions deploy`.
+project_id = "laesehelt"
+
+[functions.process-session]
+# The function verifies the caller's JWT itself (and checks session ownership via RLS).
+verify_jwt = true

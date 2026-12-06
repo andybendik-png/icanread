@@ -1,0 +1,102 @@
+{
+  "app": { "name": "ReadQuest", "tagline": "Read aloud. Level up. Become a reading hero!" },
+  "common": {
+    "save": "Save", "cancel": "Cancel", "back": "Back", "delete": "Delete", "edit": "Edit", "close": "Close",
+    "yes": "Yes", "no": "No", "min": "min", "minutes": "minutes", "loading": "Loading…", "continue": "Continue",
+    "done": "Done", "add": "Add", "confirmDelete": "Delete this for good? This can't be undone.", "error": "Something went wrong. Try again.",
+    "localMode": "Local Dev Mode", "localModeHint": "Everything is stored in this browser. Add Supabase keys to go cloud."
+  },
+  "auth": {
+    "login": "Log in", "signup": "Create parent account", "email": "Email", "password": "Password",
+    "haveAccount": "Already have an account?", "noAccount": "New here?", "logout": "Log out",
+    "errors": {
+      "invalid_credentials": "Wrong email or password.", "email_taken": "That email already has an account.",
+      "weak_password": "Use at least 8 characters.", "confirm_email": "Check your inbox to confirm your email, then log in."
+    }
+  },
+  "onboarding": {
+    "title": "Welcome, grown-up!", "chooseLanguage": "Your language", "setPin": "Choose a 4-digit parent PIN",
+    "pinHint": "Kids never see this. You'll need it to review recordings and change settings.",
+    "confirmPin": "Type it again", "pinMismatch": "PINs didn't match — try again.", "addFirstKid": "Now add your first reader"
+  },
+  "pin": {
+    "title": "Parent PIN", "subtitle": "Enter your 4-digit PIN", "wrong": "Wrong PIN", "tooMany": "Too many tries. Wait a few minutes.",
+    "forKids": "Kids: ask a grown-up! 🙂"
+  },
+  "picker": { "title": "Who's reading?", "parent": "Grown-up", "addKid": "Add reader", "manage": "Manage" },
+  "kid": {
+    "hello": "Hi {{name}}!", "todayGoal": "Today's goal", "goalMet": "Goal reached! 🎉", "minLeft": "{{count}} min to go",
+    "streak": "Day streak", "streak_one": "{{count}}-day streak", "streak_other": "{{count}}-day streak",
+    "freezes": "Streak freezes", "freezeHint": "Earn a freeze every 7 days in a row. It saves your streak if you miss a day.",
+    "level": "Level {{level}}", "xp": "XP", "xpToNext": "{{count}} XP to next level", "maxLevel": "Max level!",
+    "startReading": "Start reading", "rewards": "Rewards", "praise": "Messages from your grown-up", "noPraise": "Read to your grown-up to get stars and messages!",
+    "books": "My books", "recover": "We found an unsaved recording ({{min}} min). Save it?", "recoverYes": "Save it", "recoverNo": "Throw away",
+    "pendingNote": "{{count}} waiting for grown-up check", "switchProfile": "Switch profile", "noRewards": "No rewards yet — ask your grown-up!",
+    "totalMinutes": "Minutes read", "booksDone": "Books finished"
+  },
+  "books": {
+    "pick": "What are you reading?", "newBook": "New book title", "addBook": "Add book", "reading": "Reading", "finished": "Finished",
+    "placeholder": "e.g. The Gruffalo"
+  },
+  "studio": {
+    "ready": "Ready? Tap the big button and read out loud!", "recording": "Listening…", "paused": "Paused",
+    "start": "Start", "pause": "Pause", "resume": "Resume", "finish": "Finish", "cancel": "Stop without saving",
+    "cancelConfirm": "Throw this recording away?", "micDenied": "We need the microphone. Ask a grown-up to allow it in the browser settings.",
+    "noRecorder": "This browser can't record audio. Try Safari or Chrome.", "reading": "Reading", "speaking": "I hear you! 👂", "quiet": "Keep reading…",
+    "finishedBook": "Did you finish this book?", "tooShort": "That was very short — read a bit longer next time!", "savedSafely": "Saved safely on this device"
+  },
+  "sync": { "saving": "Saving…", "queued": "Waiting for Wi-Fi", "uploading": "Uploading…", "uploaded": "Uploaded", "error": "Will retry" },
+  "celebrate": {
+    "title": "Awesome reading!", "minutes": "minutes", "xp": "XP earned", "provisional": "Your grown-up will check it soon",
+    "waiting": "Minutes count after your grown-up checks", "levelUp": "LEVEL UP!", "goalDone": "Daily goal done!", "bookDone": "Book finished! +{{xp}} XP",
+    "again": "Read more", "home": "Home"
+  },
+  "rewards": {
+    "claim": "Claim reward!", "claimed": "Claimed — ask your grown-up!", "fulfilled": "Enjoyed ✓", "locked": "Keep going!",
+    "progress_books": "{{value}} / {{target}} books", "progress_minutes": "{{value}} / {{target}} min",
+    "progress_streak": "{{value}} / {{target}} days with {{min}}+ min",
+    "type_books": "Books finished", "type_minutes": "Total approved minutes", "type_streak": "Daily streak",
+    "title": "Reward", "titlePlaceholder": "e.g. Trip to the zoo", "description": "Description (optional)",
+    "target_books": "How many books?", "target_minutes": "How many minutes in total?", "target_streak": "How many days in a row?",
+    "minDaily": "Minimum minutes each day", "new": "New reward", "markFulfilled": "Mark as given",
+    "statusactive": "In progress", "statusunlocked": "Unlocked", "statusclaimed": "Claimed", "statusfulfilled": "Given",
+    "approvedOnly": "Rewards count only minutes you've approved, starting from when the reward is created."
+  },
+  "parent": {
+    "title": "Parent zone", "lock": "Lock", "tabs": { "review": "Review", "kids": "Readers", "rewards": "Rewards", "settings": "Settings", "outbox": "Email preview" },
+    "queue": "Waiting for review", "activity": "Recent activity", "nothingPending": "All caught up! No recordings to review.",
+    "status": { "pending": "Pending review", "approved": "Approved", "adjusted": "Adjusted" },
+    "transcribing": "Transcribing…", "noSessions": "No reading sessions yet."
+  },
+  "review": {
+    "title": "Review recording", "recorded": "Total recorded", "active": "Detected reading", "words": "Words", "book": "Book",
+    "transcript": "Transcript", "noTranscript": "No transcript yet.", "audioPruned": "Audio was removed to save storage. Stats and transcript are kept.",
+    "noAudio": "Audio not available on this device yet.", "jumpSpeech": "Next speech", "legendActive": "Reading", "legendSilent": "Silence",
+    "approve": "Approve {{min}} min", "adjust": "Adjust credited minutes", "useActive": "Active speech ({{min}}m)", "useRecorded": "Full time ({{min}}m)",
+    "reject": "Reject (0)", "note": "Praise note (optional)", "notePlaceholder": "Great job reading chapter 3!", "stars": "Bonus stars",
+    "saveAdjusted": "Save {{min}} min", "saved": "Saved! XP, level, streak & rewards recalculated.", "credited": "Credited",
+    "impact": "Live preview", "delete": "Delete recording", "skipSilence": "Skip silence", "playbackRate": "Speed"
+  },
+  "kidsAdmin": {
+    "add": "Add reader", "edit": "Edit reader", "name": "Name", "color": "Mascot color", "shape": "Mascot",
+    "goal": "Daily goal (minutes)", "language": "Reading language", "languageHint": "Sets the app language and the transcription language.",
+    "shapes": { "blob": "Blobby", "owl": "Owl", "bear": "Bear" }, "deleteKid": "Delete reader and all their data"
+  },
+  "settings": {
+    "language": "Your language", "approval": "Crediting minutes", "provisional": "Instant provisional credit",
+    "provisionalHint": "Auto-detected reading minutes count right away. If you adjust a session later, everything is recalculated.",
+    "strict": "Require my approval first", "strictHint": "Minutes only count after you approve them.",
+    "retention": "Storage saver", "retentionHint": "Delete raw audio after a number of days. Transcripts, stats and approved minutes are kept.",
+    "keepForever": "Keep audio forever", "days": "Delete after {{count}} days", "pruneNow": "Clean up now", "pruned": "Removed audio from {{count}} sessions.",
+    "changePin": "Change PIN", "currentPin": "Current PIN", "newPin": "New PIN", "pinChanged": "PIN changed.", "account": "Account"
+  },
+  "outbox": { "title": "Email preview (Local Dev Mode)", "hint": "With Resend configured, these are emailed to you automatically.", "empty": "No emails yet. Finish a recording as a kid!" },
+  "languages": { "en": "English", "da": "Dansk" },
+  "levels": {
+    "1": "Page Peeker", "2": "Word Wanderer", "3": "Story Sprout", "4": "Chapter Chaser", "5": "Bookworm",
+    "6": "Tale Tamer", "7": "Page Pilot", "8": "Library Ranger", "9": "Plot Detective", "10": "Story Knight",
+    "11": "Word Wizard", "12": "Chapter Champion", "13": "Saga Sailor", "14": "Book Dragon", "15": "Legend Reader",
+    "16": "Myth Maker", "17": "Story Sorcerer", "18": "Grand Librarian", "19": "Reading Royalty", "20": "ReadQuest Hero"
+  },
+  "toast": { "rewardClaimed": "Reward claimed! 🎁", "bookAdded": "Book added 📚", "kidSaved": "Reader saved", "rewardSaved": "Reward saved", "locked": "Parent zone locked", "offline": "Offline — recordings are safe and will upload later" }
+}

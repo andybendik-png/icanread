@@ -1,0 +1,42 @@
+/* Design tokens — vivid, high-contrast, tactile. Every color has a darker "lip" for 3D press depth. */
+:root {
+  --green: #58cc02;
+  --green-lip: #46a302;
+  --green-soft: #d7ffb8;
+  --blue: #1cb0f6;
+  --blue-lip: #1899d6;
+  --blue-soft: #ddf4ff;
+  --red: #ff4b4b;
+  --red-lip: #ea2b2b;
+  --red-soft: #ffdfe0;
+  --yellow: #ffc800;
+  --yellow-lip: #e5a400;
+  --gold: #ffb020;
+  --purple: #ce82ff;
+  --purple-lip: #a568cc;
+  --orange: #ff9600;
+
+  --ink: #2b2d33;
+  --ink-2: #4b4f58;
+  --muted: #8a8f98;
+  --line: #e5e7eb;
+  --line-2: #d1d5db;
+  --surface: #ffffff;
+  --bg: #f6f8fc;
+
+  --kid: var(--green);
+  --kid-soft: var(--green-soft);
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --lip: 5px;
+  --font: 'Nunito Variable', 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 2px 0 var(--line);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --z-gl: 5;
+  --z-overlay: 50;
+  --z-toast: 60;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
