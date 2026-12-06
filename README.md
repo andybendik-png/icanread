@@ -23,6 +23,21 @@ simulated transcript. The parent email is rendered under **Parent → Email prev
 
 ---
 
+## 🌐 Hosting without running anything locally
+
+**GitHub Pages** (free for public repos): `.github/workflows/deploy-pages.yml` builds and deploys on every push.
+1. Repo **Settings → General → Danger zone**: make the repository public (private Pages needs a paid GitHub plan).
+2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. **Actions** tab → *Deploy to GitHub Pages* → *Run workflow*. The app appears at `https://<user>.github.io/<repo>/`.
+4. Optional: add `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` as repository secrets to switch from Local Dev Mode to cloud sync.
+
+**Vercel** (works with a private repo): vercel.com → *Add New Project* → import the repo → *Deploy*. `vercel.json` already handles SPA routing.
+
+## 📱 Install as an app (PWA)
+The app is a full PWA: manifest, icons and a Workbox service worker that precaches the whole app shell (3D engine and
+fonts included), so it opens and records offline after the first visit. Chrome/Edge/Android show an **Install app**
+button on the hero picker; on iPhone/iPad use **Share → Add to Home Screen** (the button explains this).
+
 ## ☁️ 5-minute free cloud setup
 
 All services below have free tiers that don't require a credit card (as of writing; check each

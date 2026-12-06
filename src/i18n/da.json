@@ -97,6 +97,7 @@
     "changePin": "Skift PIN", "currentPin": "Nuværende PIN", "newPin": "Ny PIN", "pinChanged": "PIN ændret.", "account": "Konto"
   },
   "outbox": { "title": "E-mail-preview (lokal tilstand)", "hint": "Med Resend sat op bliver disse sendt til dig automatisk.", "empty": "Ingen e-mails endnu. Afslut en optagelse som barn!" },
+  "pwa": { "install": "Installér app", "iosTitle": "Installér LæseHelt", "iosHint": "På iPhone/iPad: tryk på Del og derefter “Føj til hjemmeskærm”.", "gotIt": "Forstået" },
   "languages": { "en": "English", "da": "Dansk" },
   "levels": {
     "1": "Lærling", "2": "Stifinder", "3": "Ordridder", "4": "Eventyrer", "5": "Historiemester",

@@ -96,6 +96,11 @@
   text-align: center;
   margin: 26px 0 26px;
 }
+.install-chip {
+  margin-top: 10px;
+  color: var(--gold);
+  border-color: rgba(245, 158, 11, 0.4);
+}
 .picker-title {
   margin: 0 0 4px;
   font-size: clamp(2rem, 5vw, 2.8rem);

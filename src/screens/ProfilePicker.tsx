@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useApp } from '../state/AppContext';
 import { useLang } from '../i18n/useLang';
-import { CssTome } from '../components/ui';
+import { Btn, CssTome, Modal } from '../components/ui';
+import { useInstall } from '../pwa';
 import { Icon } from '../components/icons';
 import { Stage3D } from '../three/GLRoot';
 import { Tome, TomeRig } from '../three/Tome';
@@ -16,6 +17,8 @@ export function ProfilePicker() {
   const { t } = useTranslation();
   const nav = useNavigate();
   const [hovered, setHovered] = useState<string | null>(null);
+  const inst = useInstall();
+  const [iosHelp, setIosHelp] = useState(false);
   useLang(profile?.language);
   useDocumentTheme(undefined);
 
@@ -30,6 +33,11 @@ export function ProfilePicker() {
       <header className="picker-head">
         <h1 className="picker-title">{t('picker.title')}</h1>
         <p className="muted">{t('picker.subtitle')}</p>
+        {inst.kind && (
+          <button className="chip chip-btn install-chip" onClick={() => (inst.kind === 'ios' ? setIosHelp(true) : void inst.install())}>
+            <Icon.Plus size={16} /> {t('pwa.install')}
+          </button>
+        )}
       </header>
       <div className="picker-grid">
         {kids.map((k, i) => {
@@ -82,6 +90,12 @@ export function ProfilePicker() {
           <span className="tile-name">{t('picker.addKid')}</span>
         </motion.button>
       </div>
+      <Modal open={iosHelp} onClose={() => setIosHelp(false)} title={t('pwa.iosTitle')}>
+        <p className="center-text">{t('pwa.iosHint')}</p>
+        <Btn tone="primary" block onClick={() => setIosHelp(false)}>
+          {t('pwa.gotIt')}
+        </Btn>
+      </Modal>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './state/AppContext';
 import { useLang } from './i18n/useLang';
@@ -72,9 +72,9 @@ export function ParentGate({ children }: { children: ReactNode }) {
           }}
         />
         <p className="muted small">{t('pin.forKids')}</p>
-        <a className="link" href="/profiles">
+        <Link className="link" to="/profiles">
           <Icon.ArrowLeft size={16} /> {t('common.back')}
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -82,7 +82,7 @@ export function ParentGate({ children }: { children: ReactNode }) {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <GLRoot />
       <Toasts />
       <Suspense fallback={<Splash />}>

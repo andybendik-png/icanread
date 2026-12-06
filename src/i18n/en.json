@@ -97,6 +97,7 @@
     "changePin": "Change PIN", "currentPin": "Current PIN", "newPin": "New PIN", "pinChanged": "PIN changed.", "account": "Account"
   },
   "outbox": { "title": "Email preview (Local Dev Mode)", "hint": "With Resend configured, these are emailed to you automatically.", "empty": "No emails yet. Finish a recording as a kid!" },
+  "pwa": { "install": "Install app", "iosTitle": "Install ReadQuest", "iosHint": "On iPhone/iPad: tap Share, then “Add to Home Screen”.", "gotIt": "Got it" },
   "languages": { "en": "English", "da": "Dansk" },
   "levels": {
     "1": "Apprentice", "2": "Trailblazer", "3": "Word Knight", "4": "Lore Hunter", "5": "Story Master",

@@ -10,6 +10,7 @@ import './i18n';
 import { App } from './App';
 import { AppProvider } from './state/AppContext';
 import { createRepository } from './data';
+import { startPwa } from './pwa';
 
 const repo = await createRepository();
 
@@ -20,3 +21,5 @@ createRoot(document.getElementById('root')!).render(
     </AppProvider>
   </StrictMode>,
 );
+
+startPwa();
